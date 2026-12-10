@@ -1,0 +1,4 @@
+Flask
+gunicorn
+networkx
+numpy

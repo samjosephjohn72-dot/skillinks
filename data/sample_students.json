@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "S101",
+    "name": "Rafida C M",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "ML": 9.2,
+      "LA": 8.8,
+      "DSA": 7.5,
+      "DBMS": 6.8
+    },
+    "needs": {
+      "OS": 8.5,
+      "CN": 7.0
+    },
+    "availability": [
+      "Mon_Eve",
+      "Wed_Eve",
+      "Fri_Eve",
+      "Sat_Morn"
+    ],
+    "past_rating": 4.8,
+    "courses": [
+      "ML",
+      "LA",
+      "DSA",
+      "DBMS",
+      "OS",
+      "CN"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "ML": "A+",
+        "LA": "A",
+        "DSA": "B+",
+        "OS": "C"
+      },
+      "past_projects": [
+        "CNN Image Classifier",
+        "SVD Recommendation Engine"
+      ],
+      "learning_aspirations": [
+        "Conquer OS memory management",
+        "Master socket programming"
+      ],
+      "diagnostic_quiz": {
+        "ML": 95,
+        "OS": 48
+      }
+    }
+  },
+  {
+    "id": "S102",
+    "name": "Srikanth S",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "OS": 9.0,
+      "CN": 9.2,
+      "DSA": 7.0
+    },
+    "needs": {
+      "ML": 8.8,
+      "LA": 8.0
+    },
+    "availability": [
+      "Mon_Eve",
+      "Tue_Eve",
+      "Thu_Eve",
+      "Sat_Morn"
+    ],
+    "past_rating": 4.7,
+    "courses": [
+      "OS",
+      "CN",
+      "DSA",
+      "ML",
+      "LA"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "OS": "A+",
+        "CN": "A+",
+        "DSA": "B+",
+        "ML": "C"
+      },
+      "past_projects": [
+        "Linux Kernel Module",
+        "Distributed Packet Sniffer"
+      ],
+      "learning_aspirations": [
+        "Deep learning math",
+        "Backpropagation from scratch"
+      ],
+      "diagnostic_quiz": {
+        "OS": 96,
+        "ML": 44
+      }
+    }
+  },
+  {
+    "id": "S103",
+    "name": "Adarsh C R",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "DSA": 9.5,
+      "DBMS": 8.9,
+      "OS": 7.2
+    },
+    "needs": {
+      "WEB": 8.5,
+      "ML": 6.5
+    },
+    "availability": [
+      "Tue_Eve",
+      "Wed_Eve",
+      "Fri_Eve",
+      "Sun_Morn"
+    ],
+    "past_rating": 4.9,
+    "courses": [
+      "DSA",
+      "DBMS",
+      "OS",
+      "WEB",
+      "ML"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "DSA": "A+",
+        "DBMS": "A+",
+        "OS": "B",
+        "WEB": "C+"
+      },
+      "past_projects": [
+        "B-Tree Storage Engine",
+        "Graph Traversal Benchmarking"
+      ],
+      "learning_aspirations": [
+        "Modern React/Vue frameworks",
+        "REST API integration"
+      ],
+      "diagnostic_quiz": {
+        "DSA": 98,
+        "WEB": 52
+      }
+    }
+  },
+  {
+    "id": "S104",
+    "name": "Sam Joseph John",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "WEB": 9.3,
+      "CN": 8.5,
+      "DBMS": 8.0,
+      "OS": 7.5
+    },
+    "needs": {
+      "LA": 8.9,
+      "DSA": 7.0
+    },
+    "availability": [
+      "Mon_Eve",
+      "Wed_Eve",
+      "Sat_Morn",
+      "Sun_Morn"
+    ],
+    "past_rating": 4.6,
+    "courses": [
+      "WEB",
+      "CN",
+      "DBMS",
+      "OS",
+      "LA",
+      "DSA"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "WEB": "A+",
+        "CN": "A",
+        "DBMS": "A",
+        "LA": "C"
+      },
+      "past_projects": [
+        "Realtime WebSockets Chat Platform",
+        "DNS Cache Proxy"
+      ],
+      "learning_aspirations": [
+        "Matrix decompositions & eigenvalues",
+        "Complex graph algorithms"
+      ],
+      "diagnostic_quiz": {
+        "WEB": 94,
+        "LA": 40
+      }
+    }
+  },
+  {
+    "id": "S105",
+    "name": "Maya Nair",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "ML": 8.7,
+      "DSA": 8.6,
+      "WEB": 8.0,
+      "OS": 8.2
+    },
+    "needs": {
+      "CN": 7.5
+    },
+    "availability": [
+      "Mon_Eve",
+      "Tue_Eve",
+      "Wed_Eve",
+      "Sat_Morn"
+    ],
+    "past_rating": 4.9,
+    "courses": [
+      "ML",
+      "DSA",
+      "WEB",
+      "OS",
+      "CN"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "ML": "A",
+        "DSA": "A",
+        "WEB": "A",
+        "OS": "A-"
+      },
+      "past_projects": [
+        "Full-Stack AI Diagnostic App",
+        "Fast Fourier Audio Analyzer"
+      ],
+      "learning_aspirations": [
+        "Routing protocols & BGP routing"
+      ],
+      "diagnostic_quiz": {
+        "ML": 90,
+        "DSA": 88
+      }
+    }
+  },
+  {
+    "id": "S106",
+    "name": "Rohan Verma",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "OS": 8.6,
+      "DSA": 8.4,
+      "LA": 8.2
+    },
+    "needs": {
+      "WEB": 8.0,
+      "DBMS": 6.5
+    },
+    "availability": [
+      "Tue_Eve",
+      "Thu_Eve",
+      "Fri_Eve",
+      "Sun_Morn"
+    ],
+    "past_rating": 4.5,
+    "courses": [
+      "OS",
+      "DSA",
+      "LA",
+      "WEB",
+      "DBMS"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "OS": "A",
+        "DSA": "A",
+        "LA": "A",
+        "WEB": "C"
+      },
+      "past_projects": [
+        "Multithreaded Cache Simulator"
+      ],
+      "learning_aspirations": [
+        "Frontend state management",
+        "NoSQL database scaling"
+      ],
+      "diagnostic_quiz": {
+        "OS": 86,
+        "LA": 85
+      }
+    }
+  },
+  {
+    "id": "S107",
+    "name": "Ananya Sharma",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "ML": 9.4,
+      "LA": 9.1
+    },
+    "needs": {
+      "DSA": 8.5,
+      "OS": 8.0
+    },
+    "availability": [
+      "Mon_Eve",
+      "Wed_Eve",
+      "Fri_Eve",
+      "Sat_Morn"
+    ],
+    "past_rating": 4.6,
+    "courses": [
+      "ML",
+      "LA",
+      "DSA",
+      "OS"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "ML": "A+",
+        "LA": "A+",
+        "DSA": "C+",
+        "OS": "C"
+      },
+      "past_projects": [
+        "Transformer Attention Visualizer"
+      ],
+      "learning_aspirations": [
+        "Dynamic programming patterns",
+        "Virtual memory paging"
+      ],
+      "diagnostic_quiz": {
+        "ML": 96,
+        "DSA": 55
+      }
+    }
+  },
+  {
+    "id": "S108",
+    "name": "Karthik Menon",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "CN": 9.0,
+      "OS": 8.7,
+      "WEB": 7.8
+    },
+    "needs": {
+      "ML": 8.5,
+      "LA": 8.2
+    },
+    "availability": [
+      "Mon_Eve",
+      "Thu_Eve",
+      "Sat_Morn",
+      "Sat_Eve"
+    ],
+    "past_rating": 4.4,
+    "courses": [
+      "CN",
+      "OS",
+      "WEB",
+      "ML",
+      "LA"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "CN": "A+",
+        "OS": "A",
+        "WEB": "B+",
+        "ML": "C"
+      },
+      "past_projects": [
+        "Custom VPN Tunnel in C"
+      ],
+      "learning_aspirations": [
+        "Linear classification and cost functions"
+      ],
+      "diagnostic_quiz": {
+        "CN": 92,
+        "ML": 48
+      }
+    }
+  },
+  {
+    "id": "S109",
+    "name": "Pooja Hegde",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "DBMS": 9.4,
+      "DSA": 8.8
+    },
+    "needs": {
+      "ML": 8.5,
+      "CN": 7.5
+    },
+    "availability": [
+      "Tue_Eve",
+      "Wed_Eve",
+      "Fri_Eve",
+      "Sun_Morn"
+    ],
+    "past_rating": 4.7,
+    "courses": [
+      "DBMS",
+      "DSA",
+      "ML",
+      "CN"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "DBMS": "A+",
+        "DSA": "A",
+        "ML": "C",
+        "CN": "C+"
+      },
+      "past_projects": [
+        "Distributed Transaction Coordinator"
+      ],
+      "learning_aspirations": [
+        "Supervised learning fundamentals"
+      ],
+      "diagnostic_quiz": {
+        "DBMS": 95,
+        "ML": 50
+      }
+    }
+  },
+  {
+    "id": "S110",
+    "name": "Devansh Gupta",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "LA": 9.5,
+      "ML": 8.9
+    },
+    "needs": {
+      "DBMS": 8.0,
+      "OS": 7.5
+    },
+    "availability": [
+      "Mon_Eve",
+      "Wed_Eve",
+      "Fri_Eve",
+      "Sat_Eve"
+    ],
+    "past_rating": 4.5,
+    "courses": [
+      "LA",
+      "ML",
+      "DBMS",
+      "OS"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "LA": "A+",
+        "ML": "A",
+        "DBMS": "C+",
+        "OS": "C"
+      },
+      "past_projects": [
+        "Convex Optimization Solver"
+      ],
+      "learning_aspirations": [
+        "ACID properties and SQL optimization"
+      ],
+      "diagnostic_quiz": {
+        "LA": 98,
+        "DBMS": 54
+      }
+    }
+  },
+  {
+    "id": "S111",
+    "name": "Ishaan Pillai",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "DSA": 9.1,
+      "OS": 8.5
+    },
+    "needs": {
+      "LA": 8.5,
+      "WEB": 7.5
+    },
+    "availability": [
+      "Tue_Eve",
+      "Thu_Eve",
+      "Sat_Morn",
+      "Sun_Morn"
+    ],
+    "past_rating": 4.6,
+    "courses": [
+      "DSA",
+      "OS",
+      "LA",
+      "WEB"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "DSA": "A",
+        "OS": "A",
+        "LA": "C",
+        "WEB": "C"
+      },
+      "past_projects": [
+        "Segment Tree Library",
+        "Custom Shell Implementation"
+      ],
+      "learning_aspirations": [
+        "Eigenvalues & Matrix operations",
+        "React component lifecycle"
+      ],
+      "diagnostic_quiz": {
+        "DSA": 92,
+        "LA": 48
+      }
+    }
+  },
+  {
+    "id": "S112",
+    "name": "Sneha Roy",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "WEB": 9.0,
+      "DBMS": 8.6
+    },
+    "needs": {
+      "DSA": 8.8,
+      "CN": 7.0
+    },
+    "availability": [
+      "Mon_Eve",
+      "Wed_Eve",
+      "Thu_Eve",
+      "Sat_Eve"
+    ],
+    "past_rating": 4.8,
+    "courses": [
+      "WEB",
+      "DBMS",
+      "DSA",
+      "CN"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "WEB": "A+",
+        "DBMS": "A",
+        "DSA": "C",
+        "CN": "B-"
+      },
+      "past_projects": [
+        "Campus Event Portal",
+        "E-commerce Backend"
+      ],
+      "learning_aspirations": [
+        "Shortest path algorithms",
+        "Binary search edge cases"
+      ],
+      "diagnostic_quiz": {
+        "WEB": 92,
+        "DSA": 50
+      }
+    }
+  },
+  {
+    "id": "S113",
+    "name": "Arjun Varma",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "CN": 8.9,
+      "WEB": 8.2
+    },
+    "needs": {
+      "OS": 8.6,
+      "ML": 8.0
+    },
+    "availability": [
+      "Tue_Eve",
+      "Wed_Eve",
+      "Fri_Eve",
+      "Sat_Morn"
+    ],
+    "past_rating": 4.3,
+    "courses": [
+      "CN",
+      "WEB",
+      "OS",
+      "ML"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "CN": "A",
+        "WEB": "A-",
+        "OS": "C",
+        "ML": "C"
+      },
+      "past_projects": [
+        "Peer-to-Peer File Transfer System"
+      ],
+      "learning_aspirations": [
+        "Process synchronization semaphores",
+        "K-Means clustering"
+      ],
+      "diagnostic_quiz": {
+        "CN": 90,
+        "OS": 46
+      }
+    }
+  },
+  {
+    "id": "S114",
+    "name": "Kavya Sundaram",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "ML": 8.8,
+      "DBMS": 8.5
+    },
+    "needs": {
+      "OS": 8.4,
+      "LA": 7.8
+    },
+    "availability": [
+      "Mon_Eve",
+      "Thu_Eve",
+      "Fri_Eve",
+      "Sun_Morn"
+    ],
+    "past_rating": 4.6,
+    "courses": [
+      "ML",
+      "DBMS",
+      "OS",
+      "LA"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "ML": "A",
+        "DBMS": "A",
+        "OS": "C",
+        "LA": "B-"
+      },
+      "past_projects": [
+        "Student Sentiment Analyzer"
+      ],
+      "learning_aspirations": [
+        "Deadlock detection algorithms",
+        "Vector projections"
+      ],
+      "diagnostic_quiz": {
+        "ML": 89,
+        "OS": 50
+      }
+    }
+  },
+  {
+    "id": "S115",
+    "name": "Nikhil Kamath",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "OS": 6.3,
+      "DBMS": 5.4
+    },
+    "needs": {
+      "DSA": 8.7,
+      "WEB": 7.5
+    },
+    "availability": [
+      "Wed_Eve",
+      "Thu_Eve",
+      "Sat_Morn",
+      "Sun_Morn"
+    ],
+    "past_rating": 4.4,
+    "courses": [
+      "OS",
+      "DBMS",
+      "DSA",
+      "WEB"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "OS": "A+",
+        "DBMS": "A-",
+        "DSA": "C+",
+        "WEB": "C"
+      },
+      "past_projects": [
+        "Toy File System in C"
+      ],
+      "learning_aspirations": [
+        "Red-Black trees",
+        "Fullstack REST endpoints"
+      ],
+      "diagnostic_quiz": {
+        "OS": 94,
+        "DSA": 54
+      }
+    }
+  },
+  {
+    "id": "S116",
+    "name": "Tanvi Bhat",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "LA": 6.4,
+      "DSA": 5.9
+    },
+    "needs": {
+      "CN": 8.5,
+      "DBMS": 7.0
+    },
+    "availability": [
+      "Mon_Eve",
+      "Tue_Eve",
+      "Wed_Eve",
+      "Fri_Eve"
+    ],
+    "past_rating": 4.7,
+    "courses": [
+      "LA",
+      "DSA",
+      "CN",
+      "DBMS"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "LA": "A+",
+        "DSA": "A",
+        "CN": "C",
+        "DBMS": "B-"
+      },
+      "past_projects": [
+        "PCA Dimensionality Reducer"
+      ],
+      "learning_aspirations": [
+        "TCP congestion control",
+        "Database normal forms"
+      ],
+      "diagnostic_quiz": {
+        "LA": 94,
+        "CN": 49
+      }
+    }
+  },
+  {
+    "id": "S117",
+    "name": "Gautam Iyer",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "DSA": 6.2,
+      "CN": 5.8
+    },
+    "needs": {
+      "ML": 8.9,
+      "WEB": 7.2
+    },
+    "availability": [
+      "Tue_Eve",
+      "Thu_Eve",
+      "Sat_Morn",
+      "Sat_Eve"
+    ],
+    "past_rating": 4.5,
+    "courses": [
+      "DSA",
+      "CN",
+      "ML",
+      "WEB"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "DSA": "A",
+        "CN": "A",
+        "ML": "C",
+        "WEB": "C+"
+      },
+      "past_projects": [
+        "Network Flow Visualizer"
+      ],
+      "learning_aspirations": [
+        "Random Forests & Logistic Regression"
+      ],
+      "diagnostic_quiz": {
+        "DSA": 91,
+        "ML": 47
+      }
+    }
+  },
+  {
+    "id": "S118",
+    "name": "Bhavna Chawla",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "ML": 6.2,
+      "WEB": 5.9
+    },
+    "needs": {
+      "OS": 8.7,
+      "LA": 7.5
+    },
+    "availability": [
+      "Mon_Eve",
+      "Wed_Eve",
+      "Fri_Eve",
+      "Sun_Morn"
+    ],
+    "past_rating": 4.8,
+    "courses": [
+      "ML",
+      "WEB",
+      "OS",
+      "LA"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "ML": "A+",
+        "WEB": "A",
+        "OS": "C",
+        "LA": "C+"
+      },
+      "past_projects": [
+        "NLP Chatbot with Web Dashboard"
+      ],
+      "learning_aspirations": [
+        "Page replacement algorithms",
+        "Gaussian elimination"
+      ],
+      "diagnostic_quiz": {
+        "ML": 92,
+        "OS": 48
+      }
+    }
+  },
+  {
+    "id": "S119",
+    "name": "Varun Reddy",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "OS": 6.0,
+      "LA": 5.7
+    },
+    "needs": {
+      "DSA": 8.6,
+      "CN": 7.8
+    },
+    "availability": [
+      "Mon_Eve",
+      "Thu_Eve",
+      "Fri_Eve",
+      "Sat_Morn"
+    ],
+    "past_rating": 4.2,
+    "courses": [
+      "OS",
+      "LA",
+      "DSA",
+      "CN"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "OS": "A",
+        "LA": "A",
+        "DSA": "C",
+        "CN": "C"
+      },
+      "past_projects": [
+        "CPU Scheduler Benchmark Suite"
+      ],
+      "learning_aspirations": [
+        "Graph shortest paths Dijkstra",
+        "Subnetting and CIDR"
+      ],
+      "diagnostic_quiz": {
+        "OS": 88,
+        "DSA": 52
+      }
+    }
+  },
+  {
+    "id": "S120",
+    "name": "Meera Krishnan",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "DBMS": 6.4,
+      "WEB": 6.1
+    },
+    "needs": {
+      "LA": 8.7,
+      "OS": 7.9
+    },
+    "availability": [
+      "Tue_Eve",
+      "Wed_Eve",
+      "Sat_Morn",
+      "Sun_Morn"
+    ],
+    "past_rating": 4.9,
+    "courses": [
+      "DBMS",
+      "WEB",
+      "LA",
+      "OS"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "DBMS": "A+",
+        "WEB": "A+",
+        "LA": "C",
+        "OS": "C"
+      },
+      "past_projects": [
+        "College Placement Portal"
+      ],
+      "learning_aspirations": [
+        "Matrix rank and null space",
+        "Process synchronization"
+      ],
+      "diagnostic_quiz": {
+        "DBMS": 94,
+        "LA": 45
+      }
+    }
+  },
+  {
+    "id": "S121",
+    "name": "Abhishek Joshi",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "DSA": 6.1,
+      "ML": 5.5
+    },
+    "needs": {
+      "CN": 8.6,
+      "DBMS": 7.4
+    },
+    "availability": [
+      "Mon_Eve",
+      "Wed_Eve",
+      "Thu_Eve",
+      "Sat_Eve"
+    ],
+    "past_rating": 4.5,
+    "courses": [
+      "DSA",
+      "ML",
+      "CN",
+      "DBMS"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "DSA": "A",
+        "ML": "A-",
+        "CN": "C",
+        "DBMS": "C+"
+      },
+      "past_projects": [
+        "A* Pathfinding Maze Runner"
+      ],
+      "learning_aspirations": [
+        "OSI model transport layer",
+        "Relational database indexing"
+      ],
+      "diagnostic_quiz": {
+        "DSA": 90,
+        "CN": 48
+      }
+    }
+  },
+  {
+    "id": "S122",
+    "name": "Divya Prakash",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "CN": 6.5,
+      "LA": 5.9
+    },
+    "needs": {
+      "WEB": 8.8,
+      "ML": 7.5
+    },
+    "availability": [
+      "Mon_Eve",
+      "Tue_Eve",
+      "Fri_Eve",
+      "Sat_Morn"
+    ],
+    "past_rating": 4.6,
+    "courses": [
+      "CN",
+      "LA",
+      "WEB",
+      "ML"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "CN": "A+",
+        "LA": "A",
+        "WEB": "C",
+        "ML": "C+"
+      },
+      "past_projects": [
+        "Wireshark Packet Analysis Script"
+      ],
+      "learning_aspirations": [
+        "CSS Flexbox/Grid layouts",
+        "Decision tree classifiers"
+      ],
+      "diagnostic_quiz": {
+        "CN": 95,
+        "WEB": 46
+      }
+    }
+  },
+  {
+    "id": "S123",
+    "name": "Harish Patel",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "OS": 6.1,
+      "WEB": 5.6
+    },
+    "needs": {
+      "DSA": 9.0,
+      "LA": 8.1
+    },
+    "availability": [
+      "Wed_Eve",
+      "Thu_Eve",
+      "Fri_Eve",
+      "Sun_Morn"
+    ],
+    "past_rating": 4.3,
+    "courses": [
+      "OS",
+      "WEB",
+      "DSA",
+      "LA"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "OS": "A",
+        "WEB": "A-",
+        "DSA": "C",
+        "LA": "C"
+      },
+      "past_projects": [
+        "Web-Based Process Manager"
+      ],
+      "learning_aspirations": [
+        "Dynamic programming memoization",
+        "Vector dot product proofs"
+      ],
+      "diagnostic_quiz": {
+        "OS": 89,
+        "DSA": 46
+      }
+    }
+  },
+  {
+    "id": "S124",
+    "name": "Ritu Sengupta",
+    "batch": "S5 CSE(AI)",
+    "skills": {
+      "LA": 6.6,
+      "DBMS": 6.0
+    },
+    "needs": {
+      "OS": 8.8,
+      "CN": 7.6
+    },
+    "availability": [
+      "Mon_Eve",
+      "Tue_Eve",
+      "Wed_Eve",
+      "Sat_Morn"
+    ],
+    "past_rating": 4.7,
+    "courses": [
+      "LA",
+      "DBMS",
+      "OS",
+      "CN"
+    ],
+    "indirect_signals": {
+      "course_grades": {
+        "LA": "A+",
+        "DBMS": "A",
+        "OS": "C",
+        "CN": "C"
+      },
+      "past_projects": [
+        "Linear Regression from First Principles"
+      ],
+      "learning_aspirations": [
+        "Paging and TLB mechanisms",
+        "TCP handshake flow"
+      ],
+      "diagnostic_quiz": {
+        "LA": 96,
+        "OS": 45
+      }
+    }
+  }
+]

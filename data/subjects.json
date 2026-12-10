@@ -1,0 +1,51 @@
+[
+  {
+    "id": "DSA",
+    "name": "Data Structures & Algorithms",
+    "category": "Core CS",
+    "icon": "binary",
+    "description": "Trees, graphs, dynamic programming, algorithmic complexity."
+  },
+  {
+    "id": "ML",
+    "name": "Machine Learning & AI",
+    "category": "Artificial Intelligence",
+    "icon": "cpu",
+    "description": "Supervised & unsupervised learning, gradient descent, neural networks."
+  },
+  {
+    "id": "OS",
+    "name": "Operating Systems",
+    "category": "Systems",
+    "icon": "terminal",
+    "description": "Process scheduling, virtual memory, concurrency, system calls."
+  },
+  {
+    "id": "CN",
+    "name": "Computer Networks",
+    "category": "Systems",
+    "icon": "network",
+    "description": "TCP/IP stack, routing protocols, socket programming, network security."
+  },
+  {
+    "id": "DBMS",
+    "name": "Database Management Systems",
+    "category": "Core CS",
+    "icon": "database",
+    "description": "SQL queries, relational schema normalization, indexing, transactions."
+  },
+  {
+    "id": "LA",
+    "name": "Linear Algebra & Optimization",
+    "category": "Mathematics",
+    "icon": "matrix",
+    "description": "Matrix decompositions, eigenvalues, vector spaces, convex optimization."
+  },
+  {
+    "id": "WEB",
+    "name": "Web Engineering & Full-Stack",
+    "category": "Applied CS",
+    "icon": "globe",
+    "description": "Modern frontend, REST APIs, asynchronous backend architectures."
+  }
+]

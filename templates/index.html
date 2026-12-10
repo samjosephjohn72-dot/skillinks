@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillLink: Graph-Based Peer Skill-Matching Network | Group 14</title>
+  <meta name="description" content="A graph theory application implementing Bipartite Matching (Hopcroft-Karp), Louvain Community Detection with Fairness Swaps, and Centrality Connector analysis for college peer tutoring.">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="logo-badge">SL</div>
+      <div class="brand-info">
+        <h1>SkillLink <span class="tag-badge">Group 14 • S5 CSE(AI)</span></h1>
+        <p>A Graph-Based Peer Skill-Matching Network for College Students</p>
+      </div>
+    </div>
+
+    <!-- Live Header Metrics -->
+    <div class="header-metrics">
+      <div class="metric-pill">
+        <span class="label">Students:</span>
+        <span class="num" id="header-student-count">24</span>
+      </div>
+      <div class="metric-pill">
+        <span class="label">Subjects:</span>
+        <span class="num" id="header-subject-count">7</span>
+      </div>
+      <div class="metric-pill">
+        <span class="label">Tutoring Edges:</span>
+        <span class="num" id="header-edges-count">--</span>
+      </div>
+      <div class="metric-pill">
+        <span class="label">Batch Avg Skill:</span>
+        <span class="num" id="header-batch-skill">--/10</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Cohort & Network Scale Generator Bar -->
+  <aside class="cohort-generator-bar" id="cohort-generator-panel">
+    <div class="cohort-bar-left">
+      <div class="cohort-bar-icon">🎲</div>
+      <div class="cohort-bar-info">
+        <strong>Cohort & Subject Generator <span class="tag-badge">Dynamic Scale</span></strong>
+        <p>Select number of students and subjects, then randomly generate custom peer network.</p>
+      </div>
+    </div>
+
+    <div class="cohort-bar-controls">
+      <!-- Students Selector -->
+      <div class="cohort-control-item">
+        <label class="control-label" for="cohort-num-students">🧑‍🎓 Students:</label>
+        <div class="slider-input-combo">
+          <input type="range" id="cohort-slider-students" min="6" max="60" step="1" value="24" title="Drag to adjust student count">
+          <input type="number" id="cohort-num-students" min="4" max="100" value="24" class="num-box" title="Type student count">
+        </div>
+      </div>
+
+      <!-- Subjects Selector -->
+      <div class="cohort-control-item">
+        <label class="control-label" for="cohort-num-subjects">📚 Subjects:</label>
+        <div class="slider-input-combo">
+          <input type="range" id="cohort-slider-subjects" min="2" max="12" step="1" value="7" title="Drag to adjust subjects count">
+          <input type="number" id="cohort-num-subjects" min="2" max="15" value="7" class="num-box" title="Type subjects count">
+        </div>
+      </div>
+
+      <!-- Quick Presets -->
+      <div class="cohort-presets-group">
+        <span class="control-label" style="font-size: 0.72rem;">Presets:</span>
+        <button type="button" class="btn-chip" data-students="12" data-subjects="4">12S / 4Sub</button>
+        <button type="button" class="btn-chip" data-students="24" data-subjects="7">24S / 7Sub</button>
+        <button type="button" class="btn-chip" data-students="40" data-subjects="8">40S / 8Sub</button>
+      </div>
+
+      <!-- Actions -->
+      <div class="cohort-bar-actions">
+        <button type="button" id="btn-open-cohort-builder" class="btn-pill accent-magic" title="Configure details for each student and subject (fill manually or generate randomly)">
+          ⚙️ Configure Details (Manual / Random)
+        </button>
+        <button type="button" id="btn-generate-cohort" class="btn-pill accent-random" title="Quickly generate a completely random cohort in 1 click">
+          ⚡ Quick Random Cohort
+        </button>
+        <button type="button" id="btn-quick-reset" class="btn-pill" title="Reset back to default 24 students and 7 subjects">
+          🔄 Reset Default
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs-wrapper" id="nav-tabs-bar">
+    <button class="nav-tab-btn active" data-tab="tab-graph" id="nav-tab-graph">
+      🌐 Network Graph
+    </button>
+    <button class="nav-tab-btn" data-tab="tab-matching" id="nav-tab-matching">
+      🤝 1-to-1 Bipartite Matching
+    </button>
+    <button class="nav-tab-btn" data-tab="tab-communities" id="nav-tab-communities">
+      👥 Study Groups & Fairness
+    </button>
+    <button class="nav-tab-btn" data-tab="tab-centrality" id="nav-tab-centrality">
+      🌉 Connector & Bridge Analysis
+    </button>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+
+    <!-- ================= TAB 1: NETWORK GRAPH ================= -->
+    <section id="tab-graph" class="tab-panel active">
+      <div class="grid-graph-layout">
+        
+        <!-- Graph Viewport Card -->
+        <div class="glass-card graph-viewport-card">
+          <div class="graph-controls-bar">
+            <div class="graph-control-group">
+              <label class="control-label" for="graph-type-select">Graph View:</label>
+              <select id="graph-type-select" class="select-control">
+                <option value="directed">Directed Tutoring Graph (Needers → Helpers)</option>
+                <option value="general">General Collaboration Graph (Clustering & Bridges)</option>
+              </select>
+            </div>
+
+            <div class="graph-control-group">
+              <label class="control-label" for="graph-subject-filter">Subject:</label>
+              <select id="graph-subject-filter" class="select-control">
+                <option value="ALL">All Subjects</option>
+                {% for sub in subjects %}
+                <option value="{{ sub.id }}">{{ sub.name }} ({{ sub.id }})</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="graph-control-group">
+              <label class="control-label" for="graph-threshold-slider">Min Weight:</label>
+              <input type="range" id="graph-threshold-slider" min="0.2" max="0.8" step="0.05" value="0.40" style="width: 80px;">
+              <span id="graph-threshold-val" class="control-label" style="font-family: var(--font-mono);">0.40</span>
+            </div>
+
+            <div class="graph-control-group">
+              <button id="btn-physics-toggle" class="btn-pill" title="Toggle Graph Physics Simulation">⚡ Physics: ON</button>
+              <button id="btn-fit-graph" class="btn-pill" title="Reset Zoom">⛶ Fit</button>
+            </div>
+          </div>
+
+          <!-- Vis.js Canvas Viewport -->
+          <div id="network-canvas-container"></div>
+        </div>
+
+        <!-- Node & Edge Inspector Sidebar -->
+        <aside class="glass-card inspector-card" id="node-inspector-panel">
+          <div class="card-title">
+            <span>Node Inspector</span>
+            <span class="tag-badge" id="inspector-badge">Select a Node</span>
+          </div>
+          <p class="card-subtitle">Click any student node to view their multi-subject strengths, learning needs, and connections.</p>
+
+          <div id="inspector-content">
+            <div style="text-align: center; padding: 3rem 1rem; color: var(--text-sub);">
+              <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
+              <p>Click on any student node in the network to inspect per-subject profiles and role reciprocity.</p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+
+    <!-- ================= TAB 2: 1-TO-1 MATCHING ================= -->
+    <section id="tab-matching" class="tab-panel">
+      <div class="glass-card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">
+          <span>1-to-1 Peer Tutoring Bipartite Matcher (Section 5.1)</span>
+          <div class="graph-control-group">
+            <button id="btn-run-matching" class="btn-pill primary">⚡ Re-run Matching</button>
+          </div>
+        </div>
+        <p class="card-subtitle">
+          Constructs a bipartite graph between Needers (score &lt; 7.5 in target subject) and Helpers (score &gt; 7.5 in target subject).
+          Hopcroft-Karp algorithm finds the maximum cardinality matching; Maximum-Weight optimization maximizes composite pairing utility.
+        </p>
+
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.2rem;">
+          <div class="graph-control-group">
+            <label class="control-label" for="match-subject-select">Target Subject:</label>
+            <select id="match-subject-select" class="select-control">
+              {% for sub in subjects %}
+              <option value="{{ sub.id }}" {% if sub.id == 'OS' %}selected{% endif %}>{{ sub.name }} ({{ sub.id }})</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="graph-control-group">
+            <label class="control-label" for="match-algo-select">Algorithm:</label>
+            <select id="match-algo-select" class="select-control">
+              <option value="max_weight">Maximum-Weight Bipartite Optimization</option>
+              <option value="hopcroft_karp">Hopcroft-Karp (Maximum Cardinality)</option>
+            </select>
+          </div>
+
+          <div class="graph-control-group">
+            <label class="control-label" for="match-capacity-select">Helper Capacity:</label>
+            <select id="match-capacity-select" class="select-control">
+              <option value="1">1 Student (Strict 1-to-1 Pairing)</option>
+              <option value="2">Up to 2 Students</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Matching Stats Bar -->
+        <div class="grid-4" id="matching-stats-grid" style="margin-bottom: 1.2rem;">
+          <div class="metric-pill" style="justify-content: space-between;">
+            <span class="label">Needers (&lt; 7.5):</span>
+            <span class="num" id="match-stat-learners">--</span>
+          </div>
+          <div class="metric-pill" style="justify-content: space-between;">
+            <span class="label">Helpers (&gt; 7.5):</span>
+            <span class="num" id="match-stat-helpers">--</span>
+          </div>
+          <div class="metric-pill" style="justify-content: space-between;">
+            <span class="label">Pairs Formed:</span>
+            <span class="num" id="match-stat-count" style="color: var(--accent-emerald);">--</span>
+          </div>
+          <div class="metric-pill" style="justify-content: space-between;">
+            <span class="label">Coverage Rate:</span>
+            <span class="num" id="match-stat-coverage" style="color: var(--accent-cyan);">--%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated Matches List & Unmatched Column -->
+      <div class="grid-2">
+        <div>
+          <h3 style="font-family: var(--font-heading); margin-bottom: 0.8rem; font-size: 1.05rem;">
+            Recommended Peer Tutoring Pairings
+          </h3>
+          <div id="matches-cards-container">
+            <!-- Dynamic match cards will render here -->
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-family: var(--font-heading); margin-bottom: 0.8rem; font-size: 1.05rem;">
+            Unmatched Students & Demand Analysis
+          </h3>
+          <div class="glass-card" id="unmatched-container" style="min-height: 250px;">
+            <!-- Unmatched learners / helpers rendered here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= TAB 3: STUDY GROUPS & FAIRNESS ================= -->
+    <section id="tab-communities" class="tab-panel">
+      <div class="glass-card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">
+          <span>Louvain Community Detection & Skill Fairness Balancing (Section 5.2)</span>
+          <div class="graph-control-group">
+            <button id="btn-run-louvain" class="btn-pill primary">⚡ Run Louvain & Fairness Check</button>
+          </div>
+        </div>
+        <p class="card-subtitle">
+          Louvain detects dense study communities. However, as demonstrated in Section 5.2 and 6, raw modularity naturally clusters top students together and isolates weaker students.
+          SkillLink’s post-processing fairness check calculates each cluster's average skill score and strategically swaps members to balance groups.
+        </p>
+
+        <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap;">
+          <!-- User Freedom: Number of Study Groups (k) -->
+          <div class="graph-control-group">
+            <label class="control-label" for="groups-count-slider">Study Groups (k):</label>
+            <input type="range" id="groups-count-slider" min="2" max="10" step="1" value="2" style="width: 100px;">
+            <span id="groups-count-val" class="control-label" style="font-family: var(--font-mono); font-weight: 700; color: var(--accent-cyan);">2 Groups</span>
+          </div>
+
+          <!-- Quick Preset Chips -->
+          <div class="cohort-presets-group" style="display: flex; gap: 0.35rem; align-items: center;">
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Presets:</span>
+            <button type="button" class="btn-chip group-count-chip active" data-groups="2">2 Groups</button>
+            <button type="button" class="btn-chip group-count-chip" data-groups="3">3 Groups</button>
+            <button type="button" class="btn-chip group-count-chip" data-groups="4">4 Groups</button>
+            <button type="button" class="btn-chip group-count-chip" data-groups="5">5 Groups</button>
+            <button type="button" class="btn-chip group-count-chip" data-groups="6">6 Groups</button>
+            <button type="button" class="btn-chip group-count-chip" data-groups="auto" title="Let natural modularity optimize groups">Auto</button>
+          </div>
+
+          <div class="graph-control-group">
+            <label class="control-label" for="fairness-tolerance-input">Fairness Tolerance (&Delta;):</label>
+            <input type="range" id="fairness-tolerance-input" min="0.10" max="0.80" step="0.05" value="0.25" style="width: 100px;">
+            <span id="fairness-tolerance-val" class="control-label" style="font-family: var(--font-mono);">0.25</span>
+          </div>
+
+          <div class="metric-pill">
+            <span class="label">Skill Disparity Reduction:</span>
+            <span class="num" id="fairness-disparity-reduction" style="color: var(--accent-emerald);">--%</span>
+          </div>
+
+          <div class="metric-pill">
+            <span class="label">Swaps Executed:</span>
+            <span class="num" id="fairness-swaps-count">--</span>
+          </div>
+
+          <div class="metric-pill">
+            <span class="label">Modularity Trade-off:</span>
+            <span class="num" id="fairness-modularity-cost" style="color: var(--accent-amber);">--%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Before and After Cluster Columns -->
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <!-- Raw Louvain (Imbalanced) -->
+        <div class="glass-card">
+          <div class="card-title">
+            <span style="color: var(--accent-rose);">❌ Raw Louvain (Skill-Segregated)</span>
+            <span class="tag-badge" id="raw-modularity-badge">Q = --</span>
+          </div>
+          <p class="card-subtitle">Optimizes purely for link density, creating high-skill clusters and low-skill clusters.</p>
+          <div id="raw-clusters-container" class="clusters-container">
+            <!-- Raw cluster cards rendered here -->
+          </div>
+        </div>
+
+        <!-- Balanced Louvain (Fair) -->
+        <div class="glass-card">
+          <div class="card-title">
+            <span style="color: var(--accent-emerald);">✅ SkillLink Balanced (Equitable Groups)</span>
+            <span class="tag-badge" id="balanced-modularity-badge">Q = --</span>
+          </div>
+          <p class="card-subtitle">Equilibrated peer tutoring teams through iterative fairness swaps.</p>
+          <div id="balanced-clusters-container" class="clusters-container">
+            <!-- Balanced cluster cards rendered here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Swap Audit Trail -->
+      <div class="glass-card">
+        <div class="card-title">Fairness Swap Audit Trail (Post-Processing Log)</div>
+        <p class="card-subtitle">Transparent record of strategic student exchanges to restore skill equity.</p>
+        <div id="swap-audit-log-container">
+          <!-- Timeline items rendered here -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= TAB 4: CONNECTORS & CENTRALITY ================= -->
+    <section id="tab-centrality" class="tab-panel">
+      <div class="glass-card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">
+          <span>Centrality Analysis & Bridge Connectors (Section 5.3 & 6)</span>
+        </div>
+        <p class="card-subtitle">
+          Identifies structurally crucial students. Degree Centrality surfaces active helpers; Betweenness Centrality surfaces vital bridge connectors on critical peer communication paths.
+        </p>
+      </div>
+
+      <!-- Top Connectors Podium Cards -->
+      <h3 style="font-family: var(--font-heading); margin-bottom: 0.8rem; font-size: 1.05rem;">
+        🏆 Key Connector Students (Highest Betweenness Centrality)
+      </h3>
+      <div class="podium-container" id="connector-podium-cards">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Full Centrality Leaderboard Table -->
+      <div class="grid-2">
+        <div class="glass-card">
+          <div class="card-title">Connector Leaderboard & Centrality Metrics</div>
+          <p class="card-subtitle">Degree centrality measures direct peer reach; Betweenness centrality identifies shortest-path bridges.</p>
+          <div style="overflow-x: auto;">
+            <table class="benchmark-table" id="centrality-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Student</th>
+                  <th>Betweenness Centrality</th>
+                  <th>Degree Centrality</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody id="centrality-tbody">
+                <!-- Rows rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Network Resilience / Vulnerability Simulation -->
+        <div class="glass-card">
+          <div class="card-title">Network Resilience & Fragmentation Simulation</div>
+          <p class="card-subtitle">Section 5.3: Simulates network degradation if key connector students are removed.</p>
+          <div id="resilience-simulation-container">
+            <!-- Resilience metrics rendered here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= COHORT & SUBJECT STUDIO MODAL ================= -->
+  <div class="modal-backdrop" id="cohort-builder-modal" style="display: none;">
+    <div class="modal-dialog modal-xl" role="dialog" aria-modal="true" aria-labelledby="cohort-modal-title">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon-badge">⚙️</div>
+          <div>
+            <h2 id="cohort-modal-title">Cohort & Subject Studio</h2>
+            <p>Customize subjects and student profiles — enter details manually or generate them randomly.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-cohort-modal" title="Close Studio" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Stepper Navigation -->
+      <div class="wizard-stepper">
+        <button type="button" class="step-nav-btn active" id="step-nav-subjects" data-step="1">
+          <span class="step-nav-num">1</span>
+          <span class="step-nav-text">
+            <strong>Subjects Catalog</strong>
+            <span class="step-nav-sub" id="badge-subjects-count">7 Subjects</span>
+          </span>
+        </button>
+        <div class="step-connector"></div>
+        <button type="button" class="step-nav-btn" id="step-nav-students" data-step="2">
+          <span class="step-nav-num">2</span>
+          <span class="step-nav-text">
+            <strong>Students Profiles</strong>
+            <span class="step-nav-sub" id="badge-students-count">24 Students</span>
+          </span>
+        </button>
+        <div class="step-connector"></div>
+        <button type="button" class="step-nav-btn" id="step-nav-review" data-step="3">
+          <span class="step-nav-num">3</span>
+          <span class="step-nav-text">
+            <strong>Review & Launch</strong>
+            <span class="step-nav-sub">Network Preview</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Modal Body (Steps Container) -->
+      <div class="modal-body-scrollable">
+
+        <!-- STEP 1: SUBJECTS -->
+        <div class="wizard-step-panel active" id="wizard-step-1">
+          <div class="step-intro-banner">
+            <div class="intro-left">
+              <h3>📚 Step 1: Configure Subjects Catalog</h3>
+              <p>Type subject code, name, and domain manually, or click <b>"🎲 Fill All Subjects Randomly"</b> or <b>"🎲 Randomize"</b> on any individual card.</p>
+            </div>
+            <div class="intro-actions">
+              <button type="button" class="btn-pill accent-random" id="btn-wizard-randomize-all-subjects" title="Randomly fill all subjects from catalog pool">
+                🎲 Fill All Subjects Randomly
+              </button>
+              <button type="button" class="btn-pill" id="btn-wizard-add-subject" title="Add another subject to catalog">
+                ➕ Add Subject
+              </button>
+            </div>
+          </div>
+
+          <div class="subjects-editor-grid" id="subjects-editor-list">
+            <!-- Dynamic Subject Cards injected here -->
+          </div>
+        </div>
+
+        <!-- STEP 2: STUDENTS -->
+        <div class="wizard-step-panel" id="wizard-step-2">
+          <div class="step-intro-banner">
+            <div class="intro-left">
+              <h3>🧑‍🎓 Step 2: Configure Student Cohort</h3>
+              <p>Set student names, availability slots, and per-subject roles. You can type details manually or use random fill buttons.</p>
+            </div>
+            <div class="intro-actions">
+              <button type="button" class="btn-pill accent-random" id="btn-wizard-randomize-all-students" title="Randomly fill all student profiles & strengths">
+                🎲 Fill All Students Randomly
+              </button>
+              <button type="button" class="btn-pill" id="btn-wizard-add-student" title="Add another student to cohort">
+                ➕ Add Student
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Filters & Stats Sub-Bar -->
+          <div class="students-sub-bar">
+            <div class="student-search-box">
+              <input type="text" id="wizard-student-search" placeholder="🔍 Search student by name or ID..." class="search-input">
+            </div>
+            <div class="students-stats-mini">
+              <span class="stat-pill-sm">Total: <b id="wizard-student-stat-total">24</b></span>
+              <span class="stat-pill-sm">Strengths: <b id="wizard-student-stat-helpers" style="color: var(--accent-emerald);">--</b></span>
+              <span class="stat-pill-sm">Needs: <b id="wizard-student-stat-learners" style="color: var(--accent-rose);">--</b></span>
+            </div>
+          </div>
+
+          <div class="students-editor-list" id="students-editor-list">
+            <!-- Dynamic Student Cards injected here -->
+          </div>
+        </div>
+
+        <!-- STEP 3: REVIEW & APPLY -->
+        <div class="wizard-step-panel" id="wizard-step-3">
+          <div class="step-intro-banner">
+            <div class="intro-left">
+              <h3>🚀 Step 3: Review Cohort & Network Readiness</h3>
+              <p>Verify peer tutoring supply vs. demand balance across subjects before generating the live network graph.</p>
+            </div>
+          </div>
+
+          <div class="review-stats-grid">
+            <div class="review-stat-card">
+              <div class="stat-icon">📚</div>
+              <div class="stat-val" id="review-stat-subjects-count">0</div>
+              <div class="stat-lbl">Active Subjects</div>
+            </div>
+            <div class="review-stat-card">
+              <div class="stat-icon">🧑‍🎓</div>
+              <div class="stat-val" id="review-stat-students-count">0</div>
+              <div class="stat-lbl">Total Students</div>
+            </div>
+            <div class="review-stat-card">
+              <div class="stat-icon">💪</div>
+              <div class="stat-val" id="review-stat-strengths-count" style="color: var(--accent-emerald);">0</div>
+              <div class="stat-lbl">Helper Strengths (&gt; 7.5)</div>
+            </div>
+            <div class="review-stat-card">
+              <div class="stat-icon">🆘</div>
+              <div class="stat-val" id="review-stat-needs-count" style="color: var(--accent-rose);">0</div>
+              <div class="stat-lbl">Needers of Tutoring (&lt; 7.5)</div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="margin-top: 1rem;">
+            <div class="card-title">Subject Tutoring Coverage Breakdown</div>
+            <p class="card-subtitle">Distribution of peer helpers capable of tutoring (&gt; 7.5) vs. needers seeking assistance (&lt; 7.5).</p>
+            <div style="overflow-x: auto; margin-top: 0.8rem;">
+              <table class="benchmark-table" id="review-coverage-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Category</th>
+                    <th>Eligible Helpers (&gt; 7.5)</th>
+                    <th>Needers of Tutoring (&lt; 7.5)</th>
+                    <th>Tutoring Coverage Status</th>
+                  </tr>
+                </thead>
+                <tbody id="review-coverage-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <button type="button" class="btn-pill" id="btn-wizard-prev" style="display: none;">
+            ⬅️ Back
+          </button>
+        </div>
+        <div class="modal-footer-right">
+          <button type="button" class="btn-pill" id="btn-wizard-cancel">
+            Cancel
+          </button>
+          <button type="button" class="btn-pill accent-magic" id="btn-wizard-next">
+            Next: Students Profiles ➡️
+          </button>
+          <button type="button" class="btn-pill accent-magic" id="btn-wizard-apply" style="display: none;">
+            🚀 Launch Cohort & Build Graph
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div>
+      SkillLink © S5 CSE(AI) • Group 14 Project
+    </div>
+    <div class="group-members-list">
+      <span>Rafida C M</span> •
+      <span>Srikanth S</span> •
+      <span>Adarsh C R</span> •
+      <span>Sam Joseph John</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/static/js/vis-network.min.js"></script>
+  <script src="/static/js/graph_visualizer.js"></script>
+  <script src="/static/js/cohort_builder.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
